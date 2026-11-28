@@ -41,11 +41,11 @@ Use your subagent tool — OpenCode `subagent`, Claude Code `Task`/`Agent`, Code
 
 Full specs, output schemas and word budgets: `references/agents.md`. Pass each agent the absolute skill-root path, its role spec, the user's raw request, and the URLs/attachments. Cap returns at their word budgets.
 
-When a reference image is involved, also read `references/pattern-transfer.md`. Style tokens travel; composition recipes do not. Never adopt a hero or section pattern from the reference alone — it must be justified by the product (A) and the request (B).
+For each image, Agent B opens the attachment or downloads and views the direct link, assigns its role and maps visible elements by region using `references/style-dna.md`. Carry those source roles into the contract and visual verification. Also read `references/pattern-transfer.md`. Style tokens travel; composition recipes do not. Never adopt a hero or section pattern from the reference alone — it must be justified by the product (A) and the request (B).
 
 ### 2. Design Contract — hard gate
 Read `references/design-contract.md`. Merge A + B + C into one contract. Then check:
-- [ ] Structure spine is ordered; each section has a job, a source, **a topology copied literally from the reference** and real content; there is no empty band.
+- [ ] Structure spine is ordered; each section has a job, a source, a layout traced to the structural reference, product or brief and real content; there is no empty band.
 - [ ] Every token and copy line cites a source; unknowns are marked, not invented.
 - [ ] Conflicts between agents/site/reference were resolved by asking the user **one consolidated question** (max 3 items), not by guessing.
 - [ ] Verbosity and skill list come from C; no skill is run "just because it exists".

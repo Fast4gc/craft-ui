@@ -23,7 +23,7 @@ Three agents run before any layout decision. Their job is to produce evidence, n
 **Inputs:** production URL (if given), current repo in cwd, screenshots, the user's request.
 
 **Procedure:**
-1. If a URL exists, fetch it (web fetch, then browser if the fetch is empty or JS-rendered). Record the final URL and whether access succeeded. Try the `www` variant once if needed. If there is no URL, inspect the local project (README, package.json, routes, existing pages, content files).
+1. If a production site URL exists (image references belong to B), fetch it (web fetch, then browser if the fetch is empty or JS-rendered). Record the final URL and whether access succeeded. Try the `www` variant once if needed. If there is no URL, inspect the local project (README, package.json, routes, existing pages, content files).
 2. Extract, with quotes where possible: official product name and one-line description; audience and job-to-be-done; primary action/conversion; current page structure in order (nav and section sequence); 5–10 real copy snippets (headlines, buttons, feature names, prices, footer labels); language and tone; visual tokens actually found (brand colors from CSS/screenshots, font families, logo treatment, imagery style); tech stack signals.
 3. Note constraints: anything that must stay (brand, legal text, nav) and anything broken or outdated you observed. Also state **which hero/section patterns the product genuinely supports** (e.g. "has a real dashboard worth showing" vs "no UI, text-only product") — this is the evidence that lets later phases reject a reference recipe that does not fit.
 4. Note gaps explicitly. A JS-only SPA you cannot read is a gap, not an invitation to guess.
@@ -57,14 +57,13 @@ Gaps / missing info (report only): ...
 1. Classify: `saas-app` · `crm-dashboard` · `landing-page` · `figma-effects` · `gsap-motion` · `logo-splash` (more than one allowed). Read only those sections of `references/categories.md`.
 2. Parse intent: deliverable (screen/page/effect), who it is for, the goal, explicit constraints and "não quero" items, how success will be judged, output format (single HTML vs existing stack). If the request is vague, list the minimum questions — do not pick an interpretation silently.
 3. References:
-   - **Attached or visible images** → analyze with vision and fill the Style DNA template from `references/style-dna.md`, including `Evidence: seen`.
-   - **Only URLs** → attempt one fetch. Pinterest (`pinimg.com`, `pinterest.com`) usually blocks automated access; if it fails, report the gap in one sentence so the main agent can ask the user to attach the images. Never describe an unseen reference, and never substitute the category baseline while presenting it as the reference.
+   - **Attachments, local files and image links** → follow the intake and region map in `references/style-dna.md`. Download direct image URLs to a temporary file and open the pixels. Mark inaccessible inputs individually.
    - **No reference given** → when web search is available, search for 1–3 public references for the category (also check the links in `assets/refs.json`) and actually view them; report them as `found by search, not supplied by user` so the user can reject them. If no web tools are available or the results cannot be viewed, report a gap so the main agent can ask the user to attach images. Never present an unseen result as a reference.
    - **Several references** → assign roles (layout from A, color from B, motion from C) and state them. Do not average conflicting styles; pick one and say which.
 4. Tag each Style DNA ingredient as `observed` and separate portable tokens from composition patterns. Do not mark a pattern as required just because the reference shows it — the main agent will decide adoption with Agent A's product evidence (see `references/pattern-transfer.md`).
 5. Write nothing that looks like a solution sketch. This brief is input only.
 
-**Output (≤ 350 words for the request brief, plus up to 100 words per reference DNA):**
+**Output (≤ 350 words for the request brief, plus one compact row per visible region and up to 100 words of synthesis per reference):**
 ```
 REQUEST BRIEF
 Intent (one line): ...
@@ -75,6 +74,7 @@ Success looks like: ...
 Unknowns (report only; max 3): ...
 
 STYLE DNA — <name>  [Evidence: seen | not seen]
+Source and role (style / structure / both), ordered region map, then applicable fields only:
 Mood / structure / surfaces & depth / radius per element / colors (estimated hex) /
 type / signature details / motion / take / leave
 (one block per reference)

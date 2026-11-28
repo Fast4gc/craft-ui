@@ -13,7 +13,7 @@ Sources: A = <site context> · B = <request/reference> · C = <routing>
 1. Product & audience: ... (A; quote)
 2. Goal / primary action: ... (A+B; ONE action)
 3. Structure spine (ordered):
-   1) <section> — job: <question it answers> — source: <A current site / B reference / B request> — topology: <rows / grid / bento / split — copied literally from the reference> — content: <real copy/data>
+   1) <section> — job: <question it answers> — source: <A current site / B reference / B request> — topology: <rows / grid / bento / split — from the structural reference region, product or brief> — content: <real copy/data>
    2) ...
    Cut rule: if a section has no job, no source or no content, remove it.
 4. Content bank (real strings, product language):
@@ -25,7 +25,7 @@ Sources: A = <site context> · B = <request/reference> · C = <routing>
    space: base __ and rhythm __
    depth: elevation count __ and shadow recipe __
    motion: one moment — trigger __ property __ duration __ easing __
-6. Reference traits: take from <ref> ... · take from <ref> ... · leave behind ...
+6. Reference roles and regions (e.g. style image / hero CTA, structure image / hero split): take from <ref> ... · take from <ref> ... · leave behind ...
    Pattern adoption ledger (see pattern-transfer.md):
    - <trait/ingredient> — adopt | adapt | drop — A evidence: ... — B evidence: ...
    Tokens (colors/type/radius/density) are portable; composition recipes are not.
@@ -39,8 +39,8 @@ Sources: A = <site context> · B = <request/reference> · C = <routing>
 
 Before step 3 of `SKILL.md`, every box must be ticked:
 
-- [ ] Each spine section has a job, a source, a **topology copied literally from the reference** and real content (no placeholder section). A row list must stay a row list; never swap it for a card grid because grids are more familiar.
-- [ ] The wireframe was checked against the reference at section level: same left/right split, same stacking direction, same divider treatment.
+- [ ] Each spine section has a job, a source, a layout traced to the structural reference region, product or brief and real content (no placeholder section). A row list must stay a row list; never swap it for a card grid because grids are more familiar.
+- [ ] When a structural reference is assigned, the wireframe was checked against its adopted regions: same left/right split, same stacking direction, same divider treatment.
 - [ ] No empty band: the wireframe has content at every vertical position; spacing comes from the reference's rhythm, not from spacer divs.
 - [ ] Every token cites a source; `unknown` tokens were asked about, not guessed.
 - [ ] Copy is in the product's language and contains no invented brand, logo, metric or testimonial.

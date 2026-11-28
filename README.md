@@ -3,6 +3,8 @@
 # craft-ui
 
 **Da referência do Pinterest ao layout pronto.**
+
+Você pode anexar uma imagem ou enviar um link direto para JPG, PNG ou outro formato compatível com o visualizador. Por exemplo: “Use a primeira imagem para a estética e a segunda para a estrutura”. A skill abre cada referência e identifica os elementos por região. Nesse exemplo, a primeira orienta escolhas como contraste, tipografia e acabamento do botão. A segunda orienta a ordem das seções e a posição do texto, do CTA e da imagem do produto.
 Uma skill para agentes de código que lê o estilo de uma imagem e reconstrói em código real: SaaS, CRM, landing pages, efeitos Figma, GSAP e splash de logo.
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
