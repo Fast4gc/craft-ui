@@ -55,9 +55,9 @@ plano (tokens + wireframe) ─► código ─► screenshot e comparação ─�
 
 | Agente | O que ele responde | Entrega |
 |---|---|---|
-| **A — Produção** | Quem é o produto, para quem, o que diz hoje, qual é a ação principal e quais tokens já existem | `SITE CONTEXT BRIEF` (≤ 300 palavras) |
-| **B — Pedido e referência** | O que o usuário realmente quer, o que está fora de escopo, e como é a referência vista | `REQUEST BRIEF + STYLE DNA` (≤ 350 palavras + 100 por referência) |
-| **C — Router e economia** | Quais skills usar (e quais pular com motivo) e se a resposta será curta ou completa | `ROUTING DECISION` (≤ 200 palavras) |
+| **A — Produção** | Quem é o produto, para quem, o que diz hoje, qual é a ação principal e quais tokens já existem | `SITE CONTEXT BRIEF` (meta de 80 palavras) |
+| **B — Pedido e referência** | O que o usuário realmente quer, o que está fora de escopo, e como é a referência vista | `REQUEST BRIEF + STYLE DNA` (meta de 60 palavras + mapa por região e até 20 de síntese por referência) |
+| **C — Router e economia** | Quais skills usar (e quais omissões afetam a entrega) e se a resposta será curta ou completa | `ROUTING DECISION` (meta de 35 palavras) |
 
 Especificações, schemas e orçamento de palavras: `skills/craft-ui/references/agents.md`. Sem ferramenta de subagent, os três passos rodam sequencialmente no próprio agente, com os mesmos cabeçalhos.
 
@@ -65,8 +65,8 @@ Especificações, schemas e orçamento de palavras: `skills/craft-ui/references/
 
 A economia é uma decisão do agente C, não um atalho que pula contexto:
 
-- `terse` (padrão quando o usuário quer só o artefato): resposta final de 3–5 linhas e 1 rodada de verificação.
-- `full`: explicação completa, traits da referência citados e até 3 rodadas de verificação.
+- `terse` é o padrão caveman. Resposta final em 1–3 linhas, meta de 35 palavras. Entrega, evidência e verificação. Bloqueios aparecem quando existem.
+- `full`, quando o usuário pede detalhes: explicação completa, traits da referência citados e até 3 rodadas de verificação.
 - Só os arquivos de referência necessários são lidos; `discovery: lite` vale apenas para ajustes minúsculos em código existente, nunca para uma página nova — e mesmo assim o Design Contract encurta, nunca desaparece.
 
 ### Anti-cópia de padrão

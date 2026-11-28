@@ -68,7 +68,7 @@ Compact plan: tokens, ASCII wireframe of the spine, real copy/data bank, and the
 Render and compare side by side with the reference and the site brief. Use a browser tool when available (routed by C). Run the verification protocol in `references/quality-bar.md`: full-page screenshots at 1440 / 768 / 390, section order and content presence, no empty band or clipped text, no horizontal scroll, real-pixel contrast, keyboard focus, reduced motion and console errors. Check hierarchy, spacing rhythm, radius/shadow consistency, density and language. Correction rounds: 1 when verbosity is `terse`, up to 3 when `full`; fix the largest visible difference first and stop when the checklist passes.
 
 ### 6. Reply
-Format from C's verbosity. `terse`: 3–5 lines — what was built, evidence used, verification result. `full`: also list which reference traits were taken from where, skills used/skipped and one suggested next change. Follow the handoff criteria in `references/quality-bar.md`, state known limits once, and always write in the user's language.
+Default to `terse` (caveman) for progress, agent briefs and handoff. Use concrete verbs and short factual fragments in the user's language. Final: 1–3 lines, aim for 35 words. Give the deliverable, decisive evidence, actual check result and any blocker. Skip preambles, repeated plans and tool inventories. Keep UI copy natural and requested artifacts complete. Use `full` when the user asks for detail. Example: “Hero atualizado. Estrutura do wireframe, contraste do pin. Validado em 390, 768 e 1440 px.”
 
 ## Using other skills
 

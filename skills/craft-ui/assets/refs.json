@@ -1,14 +1,19 @@
 {
-  "note": "Pinterest blocks automated fetching. Ask the user to attach these images. Style notes are filled into references/categories.md only after the images have actually been viewed.",
+  "note": "Candidate links by category. Open the selected work before extracting visual evidence. For Pinterest pins, inspect the image; for direct image URLs, download and view.",
   "saas-app": {
-    "label": "Anotamy SaaS",
-    "links": ["https://i.pinimg.com/1200x/c7/b4/3f/c7b43f4af0b4845101072b03d49ab0ad.jpg"]
+    "label": "SaaS and web app layouts",
+    "links": [
+      "https://i.pinimg.com/1200x/c7/b4/3f/c7b43f4af0b4845101072b03d49ab0ad.jpg",
+      "https://www.pinterest.com/pin/181692166212797026/",
+      "https://dribbble.com/shots/27639381-Sales-Dashboard-UI-for-a-B2B-SaaS-Pipeline-Analytics-Overview"
+    ]
   },
   "crm-dashboard": {
     "label": "Create a CRM",
     "links": [
       "https://i.pinimg.com/1200x/a7/32/2a/a7322a0a4f4230b2c7e13d574363e721.jpg",
-      "https://payhip.com/UIForgekitss/blog/news/create-a-crm-that-feels-organized-at-a-glance-with-free-dashboard-ui-kits/"
+      "https://payhip.com/UIForgekitss/blog/news/create-a-crm-that-feels-organized-at-a-glance-with-free-dashboard-ui-kits/",
+      "https://dribbble.com/shots/27659106-Fathom-B2B-Sales-Analytics-Dashboard"
     ]
   },
   "landing-page": {
@@ -17,7 +22,10 @@
       "https://i.pinimg.com/736x/f8/fa/91/f8fa91e5dfd0165729c762ce3f6c35ce.jpg",
       "https://i.pinimg.com/1200x/9c/cd/59/9ccd59f52382d6eade6aa22ed81b8f3f.jpg",
       "https://i.pinimg.com/736x/f5/06/fe/f506fe56c29fbe9b0d7fcba408eddff6.jpg",
-      "https://i.pinimg.com/736x/ee/19/bb/ee19bbede2df25d1c2ee287d85fa1a85.jpg"
+      "https://i.pinimg.com/736x/ee/19/bb/ee19bbede2df25d1c2ee287d85fa1a85.jpg",
+      "https://www.pinterest.com/pin/181692166212818837/",
+      "https://www.pinterest.com/pin/181692166212812670/",
+      "https://dribbble.com/shots/27560761-Landing-Page-for-a-Market-Research-SaaS"
     ]
   },
   "figma-effects": {
@@ -29,7 +37,11 @@
   },
   "gsap-motion": {
     "label": "GSAP effects",
-    "links": ["https://br.pinterest.com/pin/1125829606877714781/"]
+    "links": [
+      "https://br.pinterest.com/pin/1125829606877714781/",
+      "https://www.pinterest.com/pin/181692166212809675/",
+      "https://dribbble.com/shots/27585580-Superbar-AI-Search-Bar-Interaction-Design-Motion"
+    ]
   },
   "logo-splash": {
     "label": "Logo splash",
