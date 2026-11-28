@@ -7,10 +7,10 @@ Three agents run before any layout decision. Their job is to produce evidence, n
 ## Rules for every agent
 
 - Do not write HTML/CSS/JS. Do not design. Return only your brief.
-- Respect the word budget. Cut prose, keep facts.
+- Use caveman style in every brief: short factual fragments, one source key per finding. Omit empty fields, introductions, repeated URLs and routine tool skips. Keep real copy verbatim, evidence status and actionable gaps.
 - Every fact needs a source: a URL, a file path, an attached image, or "user said". Mark anything else `unknown`.
 - Never invent product names, copy, metrics, logos or colors. `unknown` is a valid answer.
-- Return the exact schema below, with headers, so the main agent can merge it mechanically.
+- Use the headers below and include applicable fields, so the main agent can merge it mechanically.
 - **Subagents never ask the user.** If something is missing, report it in `Gaps` / `Unknowns`. The main agent collects all three briefs, asks one consolidated question (max 3 items), and keeps the gate closed until it is answered.
 - If you could not access something, say how you tried and report it as a gap so the main agent can ask the user or use a fallback.
 
@@ -28,7 +28,7 @@ Three agents run before any layout decision. Their job is to produce evidence, n
 3. Note constraints: anything that must stay (brand, legal text, nav) and anything broken or outdated you observed. Also state **which hero/section patterns the product genuinely supports** (e.g. "has a real dashboard worth showing" vs "no UI, text-only product") — this is the evidence that lets later phases reject a reference recipe that does not fit.
 4. Note gaps explicitly. A JS-only SPA you cannot read is a gap, not an invitation to guess.
 
-**Output (≤ 300 words):**
+**Output (target 80 words):**
 ```
 SITE CONTEXT BRIEF
 Source: <url / repo / none> · Access: <ok / blocked / unreadable>
@@ -63,7 +63,7 @@ Gaps / missing info (report only): ...
 4. Tag each Style DNA ingredient as `observed` and separate portable tokens from composition patterns. Do not mark a pattern as required just because the reference shows it — the main agent will decide adoption with Agent A's product evidence (see `references/pattern-transfer.md`).
 5. Write nothing that looks like a solution sketch. This brief is input only.
 
-**Output (≤ 350 words for the request brief, plus one compact row per visible region and up to 100 words of synthesis per reference):**
+**Output (target 60 words for the brief, plus one fragment per visible region; summarize each reference in at most 20 additional words):**
 ```
 REQUEST BRIEF
 Intent (one line): ...
@@ -91,15 +91,15 @@ Category baseline used only for viability: <which>
 
 **Procedure:**
 1. List what is really available in this session. Never assume a skill or MCP exists.
-2. For each candidate skill/tool ask: "will using it change this specific output?" If no → SKIP with a one-line reason. Do not run skills for completeness.
+2. For each candidate skill/tool ask: "will using it change this specific output?" If no, skip silently unless the omission affects delivery. Do not run skills for completeness.
 3. Map by phase: direction (`Impeccable` / `frontend-design`); motion (`emil-design-eng`); verification (browser MCP); 3D (`img2threejs`, only with a real 3D reference); lean code (`ponytail`, only before adding a dependency). Reuse one skill across phases if that is enough.
 4. Set `verbosity` (this changes how much is said and how many correction rounds run — **never** the acceptance criteria in `references/quality-bar.md`):
-   - `terse` — default when the user wants just the artifact, wrote a short request, or all briefs are complete. Final reply 3–5 lines; 1 verification round; no long explanations; quality bar checked silently.
-   - `full` — when the build is complex/ambiguous, the user asked to explain, or there are unresolved conflicts to report. Full reply; up to 3 verification rounds.
+   - `terse` (caveman) — default for all tasks. Answer in 1–3 short lines, including any material blocker or unverified check. One verification round.
+   - `full` — when the user requests detail. Explain decisions concisely. Up to three verification rounds.
 5. Set `discovery`: `full` for any new page or redesign; `lite` only for a tiny tweak to existing code. `lite` may skip A or B, but must never skip the agent that holds the missing context.
 6. Economy notes: which reference files the main agent should read (e.g. "only landing-page + motion sections"), which to skip, and whether to reuse already-fetched content instead of re-fetching.
 
-**Output (≤ 200 words):**
+**Output (target 35 words):**
 ```
 ROUTING DECISION
 Verbosity: terse | full — reason: ...
