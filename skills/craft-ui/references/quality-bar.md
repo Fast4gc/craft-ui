@@ -4,6 +4,8 @@
 
 ## Definition of done
 
+The concrete HTML/CSS and viewport checks below target web surfaces. For native, mobile and terminal apps, use the explicit replacements in `references/app-styling.md` (including toolkit themes, platform accessibility, window/cell sizing and runtime logs). Shared content and visual quality criteria remain in force; do not require HTML, GSAP, browser fonts or a decorative motion moment in a native app.
+
 A layout is done only when all five groups pass.
 
 ### 1. Context and content

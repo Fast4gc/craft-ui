@@ -1,7 +1,7 @@
 ---
 name: craft-ui
 license: MIT
-description: "Use whenever the user says 'no estilo dessa referência', 'faz um layout nesse estilo', 'conserta essa landing', 'olha o site em produção', shares Pinterest/Dribbble pins, screenshots or image links, or asks for a dashboard CRM, landing page, GSAP/Figma effect or logo splash — even if they never say 'skill'. Reference- and context-driven layouts with three discovery agents (production site, request/references, skill/economy router) feeding a Design Contract before any code. SaaS apps, CRM dashboards, landing pages, Figma effects, GSAP motion, logo splash screens."
+description: "Design and style web, desktop, mobile and terminal app interfaces from product context and visual references, including Python, Rust and other language stacks. Use for 'estilizar meu app', 'no estilo dessa referência', layout redesigns, UI polish, dashboards, landing pages, Figma effects and motion. Detect and preserve the actual UI framework; use discovery briefs and a Design Contract before UI code. Not for backend-only or CLI logic changes without interface design."
 ---
 
 # Craft UI
@@ -18,7 +18,7 @@ The failure this skill exists to prevent: a plausible-looking page made of rando
 4. **Real content.** Product name, labels, data and language come from the site/brief. No lorem, no fake logos, no invented metrics, no "Seu produto aqui" unless the user approved a placeholder.
 5. **Reply in the user's language** and build the UI in the product's language (a pt-BR product gets pt-BR copy).
 6. **One memorable motion**, not a fade-up on every section.
-7. **Tokens before components.** Colors, radii, type, spacing, shadows and easing live in CSS variables; components read only those.
+7. **Tokens before components.** Centralize colors, radii, type, spacing, shadows and easing in the framework's theme/resource system. Use CSS variables for web surfaces; native widgets consume native theme values. Do not assume CSS exists.
 8. **Economy is a decision.** The router sets verbosity and which skills run. Read only the reference sections that apply.
 9. **Professional quality bar.** `references/quality-bar.md` is the definition of done — content, visual fidelity, responsive, WCAG AA, performance and handoff. `terse` checks it silently; it is never skipped.
 
@@ -27,6 +27,7 @@ The failure this skill exists to prevent: a plausible-looking page made of rando
 ### 0. Triage (main agent, seconds)
 - Capture the user's request **verbatim**; note any URL, attachment, "não quero" constraint and verbosity cues ("só o código", "rápido", "me explica").
 - Check what is available: subagent/Task tool, browser or web fetch, local repo, skills/MCP list.
+- Detect language, UI framework and version, rendering surface (web, native, WebView or terminal), target OS and existing theme from manifests and entrypoints. For Python, Rust, desktop, mobile or terminal apps, read `references/app-styling.md` before discovery; it adapts the web-oriented workflow and checks below. Language alone does not identify the UI toolkit.
 - If the request is a tiny tweak to an existing file (one color, one spacing value), tell the router — it may set `discovery: lite`. A new page or a redesign always gets `discovery: full`.
 - If the user says the existing layout is "amador", "precisa melhorar", "conserta essa landing" or points to a live site with code, read `references/polish-existing-site.md` and follow that path: additive polish of the real codebase, not a rebuild. Run `git status` before touching files.
 
@@ -35,7 +36,7 @@ Use your subagent tool — OpenCode `subagent`, Claude Code `Task`/`Agent`, Code
 
 | Agent | Mission | Feeds the contract with |
 |---|---|---|
-| **A — Production Site Analyst** | Understand the site as it exists in production: product, audience, real copy, current structure, brand tokens, constraints. | SITE CONTEXT BRIEF |
+| **A — Product / Surface Analyst** | Understand the existing site or app: product, audience, real copy, screens, brand tokens, UI framework and platform constraints. | SITE CONTEXT BRIEF |
 | **B — Request & Reference Analyst** | Decode the actual request and extract Style DNA only from references really seen; search for references when none were given. | REQUEST BRIEF + STYLE DNA |
 | **C — Skill Router / Economy** | Pick the minimum set of extra skills/tools for this run and set verbosity. | ROUTING DECISION |
 
@@ -58,14 +59,14 @@ Discovery subagents never ask the user — they only report `Gaps` / `Unknowns`.
 Compact plan: tokens, ASCII wireframe of the spine, real copy/data bank, and the one motion moment with its trigger and reason. Compare against the reference and the site brief; anything that is a default rather than something observed gets revised or dropped.
 
 ### 4. Build
-- One self-contained HTML file by default (CSS variables as tokens, Google fonts with real fallbacks). Use the project's existing React/Tailwind only if the user's project already uses it.
-- Motion recipes: `references/motion-and-effects.md`. GSAP from a pinned cdnjs version.
+- Preserve the project's UI framework, architecture and bindings. A self-contained HTML file is the fallback only for a standalone web deliverable with no existing stack. For other surfaces, use `references/app-styling.md`; never replace a Python/Rust app with an HTML mockup unless requested.
+- Web motion recipes: `references/motion-and-effects.md`. Use GSAP only when the web surface needs it; use toolkit animation APIs for native apps and omit decorative motion when inappropriate.
 - Keep code lean: no library or abstraction the layout does not need.
-- Responsive at 1440 / 768 / 390, visible focus states, `prefers-reduced-motion` respected.
+- Web: responsive at 1440 / 768 / 390 with visible focus and reduced motion. Other surfaces: supported window sizes, DPI/text scaling, keyboard focus and platform motion preferences per `references/app-styling.md`.
 - Re-read `references/anti-ai-slop.md` while building — especially the empty-band and section-buffet rows.
 
 ### 5. Verify visually
-Render and compare side by side with the reference and the site brief. Use a browser tool when available (routed by C). Run the verification protocol in `references/quality-bar.md`: full-page screenshots at 1440 / 768 / 390, section order and content presence, no empty band or clipped text, no horizontal scroll, real-pixel contrast, keyboard focus, reduced motion and console errors. Check hierarchy, spacing rhythm, radius/shadow consistency, density and language. Correction rounds: 1 when verbosity is `terse`, up to 3 when `full`; fix the largest visible difference first and stop when the checklist passes.
+Render the actual app and compare with the reference and product brief. Use `references/quality-bar.md` for web surfaces and its platform adaptation in `references/app-styling.md` for native/mobile/terminal surfaces. Browser screenshots do not validate a native app. Check hierarchy, spacing, density, states, keyboard access and runtime errors. Correction rounds: 1 when verbosity is `terse`, up to 3 when `full`; fix the largest visible difference first and report any checks that could not run.
 
 ### 6. Reply
 Default to `terse` (caveman) for progress, agent briefs and handoff. Use concrete verbs and short factual fragments in the user's language. Final: 1–3 lines, aim for 35 words. Give the deliverable, decisive evidence, actual check result and any blocker. Skip preambles, repeated plans and tool inventories. Keep UI copy natural and requested artifacts complete. Use `full` when the user asks for detail. Example: “Hero atualizado. Estrutura do wireframe, contraste do pin. Validado em 390, 768 e 1440 px.”
@@ -92,6 +93,7 @@ Only call a skill when its phase applies. A static landing page does not need im
 
 ## Files
 - `references/agents.md` — the three discovery agents, schemas and budgets.
+- `references/app-styling.md` — framework detection, Python/Rust and other app themes, native/WebView/terminal adaptations and verification.
 - `references/design-contract.md` — merge template and hard gate.
 - `references/anti-ai-slop.md` — symptoms and fixes for generic, stacked, empty layouts.
 - `references/quality-bar.md` — professional definition of done and verification protocol.

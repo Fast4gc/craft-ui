@@ -6,7 +6,7 @@ Three agents run before any layout decision. Their job is to produce evidence, n
 
 ## Rules for every agent
 
-- Do not write HTML/CSS/JS. Do not design. Return only your brief.
+- Do not write implementation code in any language. Do not design. Return only your brief.
 - Use caveman style in every brief: short factual fragments, one source key per finding. Omit empty fields, introductions, repeated URLs and routine tool skips. Keep real copy verbatim, evidence status and actionable gaps.
 - Every fact needs a source: a URL, a file path, an attached image, or "user said". Mark anything else `unknown`.
 - Never invent product names, copy, metrics, logos or colors. `unknown` is a valid answer.
@@ -17,6 +17,8 @@ Three agents run before any layout decision. Their job is to produce evidence, n
 ---
 
 ## Agent A — Production Site Analyst
+
+For app work, this role is the Product / Surface Analyst. Apply `references/app-styling.md`: inspect manifests, toolkit versions, theme files, screens and local runtime; a public production URL is not required. Include the rendering surface and platform constraints in the brief.
 
 **Mission:** describe the user's product as it exists in production, so the layout belongs to it instead of floating in a vacuum.
 
@@ -54,7 +56,7 @@ Gaps / missing info (report only): ...
 **Inputs:** user's request verbatim, attached images, links, `assets/refs.json`, web search.
 
 **Procedure:**
-1. Classify: `saas-app` · `crm-dashboard` · `landing-page` · `figma-effects` · `gsap-motion` · `logo-splash` (more than one allowed). Read only those sections of `references/categories.md`.
+1. Classify the product category: `saas-app` · `crm-dashboard` · `landing-page` · `figma-effects` · `gsap-motion` · `logo-splash` where applicable, plus the actual surface: `web` · `native-desktop` · `mobile` · `webview` · `terminal`. Read only relevant sections of `references/categories.md`; use `references/app-styling.md` for app-specific adaptations. Do not force an app into a landing-page category.
 2. Parse intent: deliverable (screen/page/effect), who it is for, the goal, explicit constraints and "não quero" items, how success will be judged, output format (single HTML vs existing stack). If the request is vague, list the minimum questions — do not pick an interpretation silently.
 3. References:
    - **Attachments, local files and image links** → follow the intake and region map in `references/style-dna.md`. Download direct image URLs to a temporary file and open the pixels. Mark inaccessible inputs individually.
@@ -92,7 +94,7 @@ Category baseline used only for viability: <which>
 **Procedure:**
 1. List what is really available in this session. Never assume a skill or MCP exists.
 2. For each candidate skill/tool ask: "will using it change this specific output?" If no, skip silently unless the omission affects delivery. Do not run skills for completeness.
-3. Map by phase: direction (`Impeccable` / `frontend-design`); motion (`emil-design-eng`); verification (browser MCP); 3D (`img2threejs`, only with a real 3D reference); lean code (`ponytail`, only before adding a dependency). Reuse one skill across phases if that is enough.
+3. Map by phase: direction (`Impeccable` / `frontend-design`); motion (`emil-design-eng`, if relevant to the renderer); verification (browser for web, native app tools for native UI, terminal capture for TUI); 3D (`img2threejs`, only with a real 3D reference); lean code (`ponytail`, only before adding a dependency). Reuse one skill across phases if that is enough. For app work, include `references/app-styling.md` and route to the detected toolkit rather than choosing tools by language alone.
 4. Set `verbosity` (this changes how much is said and how many correction rounds run — **never** the acceptance criteria in `references/quality-bar.md`):
    - `terse` (caveman) — default for all tasks. Answer in 1–3 short lines, including any material blocker or unverified check. One verification round.
    - `full` — when the user requests detail. Explain decisions concisely. Up to three verification rounds.

@@ -5,7 +5,7 @@
 **Da referência do Pinterest ao layout pronto.**
 
 Você pode anexar uma imagem ou enviar um link direto para JPG, PNG ou outro formato compatível com o visualizador. Por exemplo: “Use a primeira imagem para a estética e a segunda para a estrutura”. A skill abre cada referência e identifica os elementos por região. Nesse exemplo, a primeira orienta escolhas como contraste, tipografia e acabamento do botão. A segunda orienta a ordem das seções e a posição do texto, do CTA e da imagem do produto.
-Uma skill para agentes de código que lê o estilo de uma imagem e reconstrói em código real: SaaS, CRM, landing pages, efeitos Figma, GSAP e splash de logo.
+Uma skill para agentes de código que lê o estilo de uma imagem e reconstrói em código real: apps web, desktop, mobile e terminal, incluindo Python, Rust e outras stacks, além de SaaS, CRM, landing pages, efeitos Figma, GSAP e splash de logo.
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![format](https://img.shields.io/badge/format-Agent%20Skill%20(SKILL.md)-6f42c1)
@@ -48,8 +48,16 @@ plano (tokens + wireframe) ─► código ─► screenshot e comparação ─�
 1. **Descoberta (3 agentes, em paralelo quando possível):** A lê o site em produção e o repo; B entende o pedido, busca referências quando não vieram nenhuma e escreve o Style DNA só do que realmente viu; C escolhe o mínimo de skills extras e define `terse` ou `full`.
 2. **Design Contract:** fusão dos três briefs. Cada seção tem um trabalho, uma origem e conteúdo real; cada token cita sua fonte. Se faltar informação, a skill pergunta — nunca inventa.
 3. **Plano:** tokens (cor, tipo, raio, sombra, easing) e wireframe antes de qualquer componente.
-4. **Build:** HTML autocontido por padrão, responsivo (1440 / 768 / 390), com `prefers-reduced-motion` respeitado e o checklist anti-IA aplicado.
-5. **Verificação:** compara com a referência e com o site lado a lado, exige conteúdo em toda a altura da página e corrige as maiores diferenças primeiro.
+4. **Build:** preserva o framework do projeto e centraliza os tokens no sistema de tema adequado. HTML autocontido é o fallback apenas para entregas web sem stack existente. Apps nativos usam os componentes e recursos do próprio toolkit.
+5. **Verificação:** compara o app real com a referência e corrige as maiores diferenças primeiro. Na web, verifica 1440 / 768 / 390; em apps, verifica tamanhos suportados, escala de tela/texto, foco, estados e interações.
+
+### Apps em Python, Rust e outras stacks
+
+A skill identifica o framework e sua versão antes de estilizar: PySide/PyQt, Tkinter/ttk, CustomTkinter, Kivy, Flet, Streamlit, Gradio e NiceGUI em Python; egui/eframe, Iced, Slint, GTK, Tauri/Wry e Ratatui em Rust. Também orienta a adaptação a SwiftUI, Compose, Flutter, WPF/WinUI, Avalonia e JavaFX pelo sistema de temas existente.
+
+Python ou Rust não determinam a interface: um app pode usar widgets nativos, navegador, WebView ou terminal. A skill preserva callbacks e lógica do projeto, adapta temas e estados ao renderer e valida a superfície entregue. O guia [app-styling.md](skills/craft-ui/references/app-styling.md) contém o roteamento e as verificações.
+
+Exemplos: “Estilize meu app PySide6 com esta referência, mantendo os sinais e slots”; “Melhore a hierarquia visual do meu app Rust com egui”; “Aplique este tema ao meu Tauri sem mudar os comandos Rust”.
 
 ### Os três agentes
 

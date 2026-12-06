@@ -6,6 +6,8 @@ Even in `discovery: lite` mode, a shortened contract and the full gate below are
 
 ## Template
 
+For native, mobile, WebView and terminal apps, apply `references/app-styling.md`: sections become screens/panes, tokens name the toolkit theme owner, and block 8 uses actual platform sizes/scaling and verification commands instead of mandatory browser widths. Keep the same evidence gate.
+
 ```
 DESIGN CONTRACT
 Sources: A = <site context> · B = <request/reference> · C = <routing>
