@@ -1,11 +1,16 @@
 <div align="center">
 
-# craft-ui
+# Craft UI
 
-**Da referência do Pinterest ao layout pronto.**
+**Transforme referências visuais em interfaces com o conteúdo e a tecnologia do seu projeto.**
 
-Você pode anexar uma imagem ou enviar um link direto para JPG, PNG ou outro formato compatível com o visualizador. Por exemplo: “Use a primeira imagem para a estética e a segunda para a estrutura”. A skill abre cada referência e identifica os elementos por região. Nesse exemplo, a primeira orienta escolhas como contraste, tipografia e acabamento do botão. A segunda orienta a ordem das seções e a posição do texto, do CTA e da imagem do produto.
-Uma skill para agentes de código que lê o estilo de uma imagem e reconstrói em código real: apps web, desktop, mobile e terminal, incluindo Python, Rust e outras stacks, além de SaaS, CRM, landing pages, efeitos Figma, GSAP e splash de logo.
+[**Abrir a demonstração interativa**](https://fast4gc.github.io/craft-ui/) · [Explorar o estilo Forma](https://fast4gc.github.io/craft-ui/#/estilos/forma) · [Código da galeria](site/)
+
+[![Galeria da Craft UI com distorção líquida e transição para a página de um estilo](site/preview.webp)](https://fast4gc.github.io/craft-ui/)
+
+```sh
+npx skills add Fast4gc/craft-ui
+```
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![format](https://img.shields.io/badge/format-Agent%20Skill%20(SKILL.md)-6f42c1)
@@ -30,6 +35,41 @@ Antes de escrever qualquer linha de código, ela roda **três agentes de descobe
 | `gsap-motion` | Entradas, scroll reveal, pin, marquee, botão magnético, contadores |
 | `logo-splash` | Tela de abertura com a sua marca, curta, pulável e com handoff limpo |
 
+### Demonstração principal
+
+A [galeria interativa](https://fast4gc.github.io/craft-ui/) apresenta oito estilos com prompts prontos para adaptar ao seu projeto. Passe o mouse sobre as capas para experimentar a distorção líquida. Arraste ou use as setas para explorar. Clique em qualquer capa para abrir a página do estilo e copiar o prompt. Use **Galeria**, o botão de voltar do navegador ou Esc para retornar.
+
+Cada estilo tem um endereço próprio, como `#/estilos/forma`. A opção de movimento reduzido do sistema desativa o rastro e a transição de página.
+
+Na pasta `site`, execute `npm ci` e `npm run dev` para trabalhar no site. O comando `npm run build` gera `site/dist/index.html` com Vue, GSAP, fontes e capas incorporados. O arquivo abre sem servidor. Os textos e a ordem da galeria ficam em [styles.js](site/src/styles.js).
+
+Para atualizar a demonstração no GitHub Pages, execute `npm run build:pages` na pasta `site` e inclua `docs/index.html` no commit da `main`.
+
+### Exemplo anterior
+
+Abra [a demonstração da Craft UI](examples/craft-ui/index.html) no navegador. O [roteiro de teste](examples/craft-ui/README.md) mostra como comparar o resultado com as referências. A skill consulta os [estudos de Vault, InkPay e Ethiack](skills/craft-ui/references/interactive-landings.md) em pedidos de landing pages nesse estilo.
+
+### Orquestração e escolha da stack
+
+A `craft-ui` coordena a descoberta, distribui a implementação por arquivos e integra o trabalho. Você pode indicar só o objetivo, o escopo e a referência. A skill escolhe as ferramentas disponíveis para cada etapa e revisa o resultado.
+
+| Pedido | Como a skill deve agir |
+| --- | --- |
+| Novo sistema web com stack em aberto | Recomendar Vue + Express e explicar qual parte precisa de servidor. Usar Express apenas quando houver trabalho de backend no escopo. |
+| Projeto com React ou outra tecnologia escolhida | Seguir a escolha e aproveitar a API existente. |
+| Atualizar só o layout em Laravel/PHP | Rastrear a rota até Blade, Livewire ou Inertia. Editar as views ou os componentes reais e manter rotas, autenticação, validação e dados. |
+| Protótipo HTML offline | Entregar o arquivo autocontido. |
+
+**Exemplo de projeto novo**
+
+> Use a craft-ui para orquestrar meu portfólio com a fluidez da https://premotio.com/. Use os trabalhos da pasta de projetos e recomende a stack. Confira o resultado no celular.
+
+**Exemplo de alteração de layout**
+
+> Use a craft-ui para atualizar apenas o layout de /pedidos no Laravel. Mantenha os filtros e o formulário. Quero a tipografia e a fluidez da Premotio.
+
+Consulte as [decisões de stack](skills/craft-ui/references/web-stack.md), o [estudo de movimento da Premotio](skills/craft-ui/references/motion-and-effects.md#premotio) e as [regras de delegação](skills/craft-ui/references/agents.md#delivery).
+
 ### Fluxo
 
 ```
@@ -48,7 +88,7 @@ plano (tokens + wireframe) ─► código ─► screenshot e comparação ─�
 1. **Descoberta (3 agentes, em paralelo quando possível):** A lê o site em produção e o repo; B entende o pedido, busca referências quando não vieram nenhuma e escreve o Style DNA só do que realmente viu; C escolhe o mínimo de skills extras e define `terse` ou `full`.
 2. **Design Contract:** fusão dos três briefs. Cada seção tem um trabalho, uma origem e conteúdo real; cada token cita sua fonte. Se faltar informação, a skill pergunta — nunca inventa.
 3. **Plano:** tokens (cor, tipo, raio, sombra, easing) e wireframe antes de qualquer componente.
-4. **Build:** preserva o framework do projeto e centraliza os tokens no sistema de tema adequado. HTML autocontido é o fallback apenas para entregas web sem stack existente. Apps nativos usam os componentes e recursos do próprio toolkit.
+4. **Implementação.** A Craft UI define responsáveis pelos arquivos, coordena layout e animações, integra e testa. Preserva o framework existente e centraliza os tokens no sistema de tema do projeto.
 5. **Verificação:** compara o app real com a referência e corrige as maiores diferenças primeiro. Na web, verifica 1440 / 768 / 390; em apps, verifica tamanhos suportados, escala de tela/texto, foco, estados e interações.
 
 ### Apps em Python, Rust e outras stacks
@@ -70,6 +110,8 @@ Exemplos: “Estilize meu app PySide6 com esta referência, mantendo os sinais e
 Especificações, schemas e orçamento de palavras: `skills/craft-ui/references/agents.md`. Sem ferramenta de subagent, os três passos rodam sequencialmente no próprio agente, com os mesmos cabeçalhos.
 
 ### Economia de tokens
+
+A skill reaproveita capturas, limita a saída das ferramentas e registra decisões, arquivos, testes e próximo passo em sessões longas. Quando o usuário pede compactação por tempo sem indicar um intervalo, a skill verifica essa necessidade nas transições de etapa, aproximadamente a cada 20 minutos de trabalho. Usa a compactação nativa se o ambiente permitir. Nos demais casos, mantém um resumo de continuidade.
 
 A economia é uma decisão do agente C, não um atalho que pula contexto:
 
@@ -178,7 +220,10 @@ O agente C decide **por execução** quais destas skills usar e quais pular (com
 | Motion e microinterações | [emil-design-eng](https://github.com/emilkowalski/skills) | `npx skills add emilkowalski/skills --skill emil-design-eng` |
 | Rebuild 3D a partir de imagem | [img2threejs](https://github.com/hoainho/img2threejs) | `npx --yes img2threejs@latest install` |
 | Código enxuto | [ponytail](https://github.com/DietrichGebert/ponytail) | `claude plugin marketplace add DietrichGebert/ponytail` |
-| Verificação visual | Qualquer MCP de browser (ex.: Chrome DevTools MCP) | conforme a documentação do MCP |
+| Economia de contexto | [TokenEconomizer](https://github.com/microsoft/TokenEconomizer/blob/main/plugin/README.md) | Usado quando o plugin está ativo no ambiente |
+| Animação coordenada | GSAP e ScrollTrigger | Priorizar a instalação do projeto e o pipeline de assets existente |
+| Verificação visual | Chrome DevTools MCP | Usar outro navegador automatizado se necessário |
+| Revisão final | `no-slop-ui` | Se indisponível, aplicar a [revisão integrada](skills/craft-ui/references/anti-ai-slop.md) |
 
 ## Atualizar e remover
 

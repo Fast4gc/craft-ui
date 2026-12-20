@@ -35,9 +35,9 @@ A layout is done only when all five groups pass.
 - [ ] No motion on keyboard-driven surfaces without user intent.
 
 ### 4. Performance and robustness
-- [ ] One self-contained HTML file by default; tokens as CSS variables; no framework added unless the project already uses it.
+- [ ] Delivery matches [web-stack.md](web-stack.md). Existing projects keep their renderer and data flow for layout changes. New projects honor explicit choices and only include backend work in scope. A standalone HTML request remains standalone.
 - [ ] Fonts: at most one display + one body family with real fallbacks; `font-display: swap` when self-hosted.
-- [ ] GSAP pinned version from cdnjs only when needed; no other runtime dependency without Agent C's approval.
+- [ ] Reuse the project dependency pipeline. Load GSAP once, clean up animations on navigation and check the reduced-motion path. Justify any added runtime dependency against the contract.
 - [ ] Images are appropriately sized and in a modern format when possible; explicit `width`/`height` or `aspect-ratio` to avoid layout shift.
 - [ ] No console errors; the page is still readable if JS fails (hide-then-reveal elements are visible by default in CSS).
 - [ ] No external asset from an untrusted or unknown host.
@@ -53,7 +53,7 @@ A layout is done only when all five groups pass.
 2. Walk the page top to bottom and assert: section order, content presence, no empty band, no clipped text, no horizontal scroll.
 3. Check contrast on the real rendered pixels — especially muted text over blur/gradient and text on dark surfaces.
 4. Tab through the page; press Enter/Space on every control; toggle reduced motion and re-check.
-5. Check the console for errors and failed requests.
+5. Check the console for errors and failed requests. Run the relevant project build and tests. For layout changes, compare the primary action and its error states with the original. Check route re-entry for duplicate animations.
 6. Fix the largest visible difference first. Correction rounds: 1 for `terse`, up to 3 for `full`. Stop when the checklist passes — do not keep polishing.
 
 ## Non-goals

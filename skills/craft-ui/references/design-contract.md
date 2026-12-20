@@ -1,6 +1,6 @@
 # The Design Contract
 
-The contract is the single source of truth for the build. It is written after the three briefs and before any component. If a field cannot be filled with evidence, mark it `unknown` and ask the user — do not fill it with a genre default.
+Write the contract after discovery and before implementation. Cite decisions from the brief, project, observed references or an explicit recommendation for an open stack. Mark gaps as `unknown` and ask only about material blockers.
 
 Even in `discovery: lite` mode, a shortened contract and the full gate below are mandatory; only the number of evidence sources shrinks. `lite` never means "skip the contract".
 
@@ -32,8 +32,8 @@ Sources: A = <site context> · B = <request/reference> · C = <routing>
    - <trait/ingredient> — adopt | adapt | drop — A evidence: ... — B evidence: ...
    Tokens (colors/type/radius/density) are portable; composition recipes are not.
 7. Effects: <which effect and why> (max one hero moment)
-8. Constraints: widths 1440 / 768 / 390 · a11y focus + reduced motion · stack <from project>
-9. Economy: verbosity <from C> · skills used <from C> · reference files to read <from C>
+8. Scope: <new project / existing route or layout / prototype / migration> · stack <detected or explicitly requested> · recommendation and rationale <if open> · implementation <renderer, backend, editable paths, bindings to preserve> · checks <build, critical action, 1440 / 768 / 390, focus, reduced motion>
+9. Delivery: verbosity <from C> · phase owners and file boundaries · requested tools, availability and fallback · checks and next checkpoint for long sessions
 10. Unknowns: resolved <how> · open questions asked <list>
 ```
 

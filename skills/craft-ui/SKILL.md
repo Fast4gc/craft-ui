@@ -1,7 +1,7 @@
 ---
 name: craft-ui
 license: MIT
-description: "Design and style web, desktop, mobile and terminal app interfaces from product context and visual references, including Python, Rust and other language stacks. Use for 'estilizar meu app', 'no estilo dessa referência', layout redesigns, UI polish, dashboards, landing pages, Figma effects and motion. Detect and preserve the actual UI framework; use discovery briefs and a Design Contract before UI code. Not for backend-only or CLI logic changes without interface design."
+description: "Orchestrate UI design, implementation, animation and visual review from product context and references. Use for 'só atualizar o layout', 'estilizar meu app', 'no estilo dessa referência', landing pages, dashboards and motion. Recommend a stack for new web projects and preserve existing frameworks such as Laravel/PHP, Vue and React for layout edits. Covers desktop, mobile and terminal UI including Python and Rust. Excludes backend-only changes."
 ---
 
 # Craft UI
@@ -27,12 +27,13 @@ The failure this skill exists to prevent: a plausible-looking page made of rando
 ### 0. Triage (main agent, seconds)
 - Capture the user's request **verbatim**; note any URL, attachment, "não quero" constraint and verbosity cues ("só o código", "rápido", "me explica").
 - Check what is available: subagent/Task tool, browser or web fetch, local repo, skills/MCP list.
+- For web work, classify scope before selecting tools. Read [web stack decisions](references/web-stack.md). **Existing layout or new route in an existing app:** follow its renderer and backend, including Laravel/PHP. **New project with an open stack:** tell the user when you recommend Vue + Express and why. Respect explicit React or other stack choices. A recommendation does not authorize a migration.
 - Detect language, UI framework and version, rendering surface (web, native, WebView or terminal), target OS and existing theme from manifests and entrypoints. For Python, Rust, desktop, mobile or terminal apps, read `references/app-styling.md` before discovery; it adapts the web-oriented workflow and checks below. Language alone does not identify the UI toolkit.
 - If the request is a tiny tweak to an existing file (one color, one spacing value), tell the router — it may set `discovery: lite`. A new page or a redesign always gets `discovery: full`.
 - If the user says the existing layout is "amador", "precisa melhorar", "conserta essa landing" or points to a live site with code, read `references/polish-existing-site.md` and follow that path: additive polish of the real codebase, not a rebuild. Run `git status` before touching files.
 
 ### 1. Three discovery agents (run in parallel)
-Use your subagent tool — OpenCode `subagent`, Claude Code `Task`/`Agent`, Codex `spawn_agent`, Cursor background agent. If there is no subagent tool, run the three passes sequentially in the main agent and label each with its heading. **Discovery agents do not write code.**
+For full discovery, use the available subagent tool to run A, B and C in parallel. Without delegation, run the passes locally. For a tiny edit, use the lite path in `references/agents.md` and keep only the passes needed. **Discovery agents do not write code.**
 
 | Agent | Mission | Feeds the contract with |
 |---|---|---|
@@ -40,9 +41,13 @@ Use your subagent tool — OpenCode `subagent`, Claude Code `Task`/`Agent`, Code
 | **B — Request & Reference Analyst** | Decode the actual request and extract Style DNA only from references really seen; search for references when none were given. | REQUEST BRIEF + STYLE DNA |
 | **C — Skill Router / Economy** | Pick the minimum set of extra skills/tools for this run and set verbosity. | ROUTING DECISION |
 
-Full specs, output schemas and word budgets: `references/agents.md`. Pass each agent the absolute skill-root path, its role spec, the user's raw request, and the URLs/attachments. Cap returns at their word budgets.
+Use `references/agents.md` for roles, budgets, handoffs and context management. Pass the skill root, role, relevant verbatim instructions and only the evidence each agent needs. Craft UI owns all decisions and reconciles the briefs. Keep discovery read-only.
 
 For each image, Agent B opens the attachment or downloads and views the direct link, assigns its role and maps visible elements by region using `references/style-dna.md`. Carry those source roles into the contract and visual verification. Also read `references/pattern-transfer.md`. Style tokens travel; composition recipes do not. Never adopt a hero or section pattern from the reference alone — it must be justified by the product (A) and the request (B).
+
+For a landing page referencing Hyperiux Vault, InkPay, Ethiack or a similar interactive, high-contrast product showcase, give Agent B [the three reference studies](references/interactive-landings.md). Use only the relevant observations. The studies are optional style directions for that brief.
+
+For Premotio or an animated project gallery, use the [motion study](references/motion-and-effects.md#premotio). Inspect entry, settled layout, scroll and mobile separately. Treat “como no HostCache” as an orchestration request when the user cites its workflow. Use its visuals only if requested and available.
 
 ### 2. Design Contract — hard gate
 Read `references/design-contract.md`. Merge A + B + C into one contract. Then check:
@@ -53,12 +58,13 @@ Read `references/design-contract.md`. Merge A + B + C into one contract. Then ch
 - [ ] Pattern adoption ledger exists: every `adopt`/`adapt`/`drop` cites A and B; no hero/section recipe came from the reference alone (see `references/pattern-transfer.md`).
 - [ ] The composition would not be plausible for an unrelated product in a different field. Tokens are portable; the hero recipe is not.
 
-Discovery subagents never ask the user — they only report `Gaps` / `Unknowns`. The **main agent** collects all three briefs, asks one consolidated question (max 3 items) and keeps the gate closed until it is answered. If a material fact is still unknown (product name, audience, real content, reference image), ask and stop. Do not start step 3.
+Discovery agents report gaps to Craft UI. Resolve them from the project and brief first. Ask one consolidated question (max 3 items) only for material unknowns or conflicts that block the contract. An open technology choice for a new project can be resolved by the recommendation above.
 
 ### 3. Plan
 Compact plan: tokens, ASCII wireframe of the spine, real copy/data bank, and the one motion moment with its trigger and reason. Compare against the reference and the site brief; anything that is a default rather than something observed gets revised or dropped.
 
 ### 4. Build
+- **Craft UI coordinates delivery.** After the contract, delegate independent implementation and review work using [the handoff rules](references/agents.md#delivery). Own integration, shared files and final verification. Keep a single owner for small changes.
 - Preserve the project's UI framework, architecture and bindings. A self-contained HTML file is the fallback only for a standalone web deliverable with no existing stack. For other surfaces, use `references/app-styling.md`; never replace a Python/Rust app with an HTML mockup unless requested.
 - Web motion recipes: `references/motion-and-effects.md`. Use GSAP only when the web surface needs it; use toolkit animation APIs for native apps and omit decorative motion when inappropriate.
 - Keep code lean: no library or abstraction the layout does not need.
@@ -73,16 +79,16 @@ Default to `terse` (caveman) for progress, agent briefs and handoff. Use concret
 
 ## Using other skills
 
-Agent C decides this per run; check what is actually available in the session first. Missing skill → use the fallback and mention it once at the end.
+Agent C checks availability and proposes the following route. Honor explicitly requested tools where applicable, and use the fallback if one is missing. Report material substitutions once. Never describe a recommendation or fallback as a tool run.
 
 | Phase | If C says use | Fallback |
 |---|---|---|
-| Plan / design direction | **Impeccable** (`/impeccable shape`, then `craft`); run its context step once per session | `frontend-design`, or the step 3 plan |
-| Review and polish | **Impeccable** `critique`, `polish`, `audit` | Self-review against the contract |
-| Motion quality | **emil-design-eng** for easing, duration, springs, hover/press | `references/motion-and-effects.md` |
-| Visual verification | Browser MCP (Chrome DevTools / Claude in Chrome / developer-mcp-chrome): screenshot at 3 widths, check console | Describe the checks and ask the user for a screenshot |
-| 3D logo or object | **img2threejs** only if the reference contains a 3D object worth rebuilding; state its limit: one image cannot reveal hidden sides | Flat SVG or CSS |
-| Keeping code small | **ponytail** before adding any dependency | Plain CSS + one GSAP timeline |
+| Throughout | **ponytail** for minimal code and dependencies. Use [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) when active in the host | Reuse evidence, narrow tool output and checkpoint per `references/agents.md` |
+| Direction | **Impeccable** context once, then shape new work or refine the existing UI within scope | Contract and step 3 plan |
+| Motion | **GSAP** for requested web animations or coordinated sequences, **ScrollTrigger** for scroll-linked progress. **emil-design-eng** for fine tuning | Project-native transitions or CSS per `references/motion-and-effects.md` |
+| 3D | **img2threejs** for a meaningful object with usable reference imagery. Flag unseen geometry as approximate | Existing model, CSS perspective for planar media, or an accessible static view |
+| Browser | **Chrome DevTools MCP** before and after edits, including screenshots, console, failed requests and motion | Available browser automation such as Playwright with Edge. State any checks that remain unavailable |
+| Final review | **Impeccable** polish as needed, then **no-slop-ui** against rendered work. Fix findings and rerun affected checks | `references/anti-ai-slop.md` and `references/quality-bar.md` |
 
 Only call a skill when its phase applies. A static landing page does not need img2threejs.
 

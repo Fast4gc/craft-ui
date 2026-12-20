@@ -71,8 +71,17 @@ Glass only reads when something colorful sits behind it. Provide that layer.
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 ```
 
+## Premotio
+
+[Premotio](https://premotio.com/) is a study in directing attention. Inspect its live states before adapting them. The observed frames establish visual behavior only. The implementation below is an option for the target project.
+
+- **Entry and rest.** A small centered loading mark gives way to a pale field, a narrow rounded navigation bar and large tightly spaced black typography split across the upper corners. The image planes vary in scale, angle and blur. On mobile the two headline groups stack with opposing alignments, fewer planes and a compact menu. Keep the primary action visible. Skip decorative loading delays.
+- **Scroll.** Scattered artwork converges into a curved procession of images with perspective and a changing focal point. Use the project's own examples if they warrant a gallery. A form or admin screen can borrow precise type and restrained transitions without the gallery.
+- **Adaptation.** Start with readable DOM and a static sequence. For a gallery, assign each item a scattered and a curved position. Drive translation, depth, rotation and focus from a single GSAP timeline linked to scroll. Keep text and hit targets clear. Flat thumbnails can use CSS perspective. Reserve img2threejs for a distinct object that genuinely needs reconstructed geometry.
+- **Verify.** Compare entry, rest, midway, reverse scroll and exit on desktop and phone. Test resize, route re-entry, keyboard, touch and reduced motion. Reduce the number of moving elements on smaller screens. With motion disabled, keep an ordered gallery and remove pinning and extra scroll distance.
+
 ## GSAP setup
-Load from cdnjs with a pinned version. In published artifacts only cdnjs, jsDelivr `/npm/`, Tailwind CDN and jQuery hosts are allowed.
+Prefer existing imports and the project's package manager. Scope selectors to the owning component, initialize after mount and revert timelines, matchMedia and triggers on teardown. For Laravel, use the existing asset entry, including Vite where configured. Avoid starting a second animation on Livewire or Inertia navigation. For a standalone page where external scripts are acceptable, a pinned CDN setup is one option.
 ```html
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
